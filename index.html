@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StockSchool — Learn to Trade</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">📈 StockSchool</div>
+  <div class="nav-links">
+    <a href="#trade" class="nav-btn active">Trade</a>
+    <a href="#learn" class="nav-btn">Learn</a>
+    <a href="#portfolio" class="nav-btn">Portfolio</a>
+  </div>
+  <div class="cash-display">💵 Cash: <span id="nav-cash">$10,000.00</span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Learn to Trade.<br/><span class="highlight">No Real Money. Real Skills.</span></h1>
+  <p>Practice buying and selling stocks, gold, and crypto with $10,000 in fake money. Learn to read the market and make smart calls.</p>
+  <a href="#trade" class="cta-btn">Start Trading →</a>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+  <div class="stat-card">
+    <div class="stat-label">Starting Cash</div>
+    <div class="stat-value" id="stat-start">$10,000.00</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Current Cash</div>
+    <div class="stat-value" id="stat-cash">$10,000.00</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Portfolio Value</div>
+    <div class="stat-value" id="stat-total">$10,000.00</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total P&amp;L</div>
+    <div class="stat-value" id="stat-pnl">$0.00</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Trades</div>
+    <div class="stat-value" id="stat-trades">0</div>
+  </div>
+</section>
+
+<!-- TRADE SECTION -->
+<section class="section" id="trade">
+  <h2 class="section-title">📊 Market</h2>
+
+  <!-- Category Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('stocks')">📈 Stocks</button>
+    <button class="tab" onclick="switchTab('gold')">🥇 Gold</button>
+    <button class="tab" onclick="switchTab('crypto')">₿ Crypto</button>
+  </div>
+
+  <!-- Ticker Grid -->
+  <div class="ticker-grid" id="ticker-grid"></div>
+
+  <!-- Trade Panel -->
+  <div class="trade-panel" id="trade-panel" style="display:none;">
+    <div class="trade-panel-header">
+      <div>
+        <div class="trade-ticker-name" id="tp-name">—</div>
+        <div class="trade-ticker-price" id="tp-price">$—</div>
+      </div>
+      <button class="close-btn" onclick="closeTradePanel()">✕</button>
+    </div>
+
+    <div class="indicators">
+      <div class="indicator-box">
+        <div class="ind-label">RSI (14)</div>
+        <div class="ind-value" id="tp-rsi">—</div>
+        <div class="ind-hint" id="tp-rsi-hint">—</div>
+      </div>
+      <div class="indicator-box">
+        <div class="ind-label">SMA 10</div>
+        <div class="ind-value" id="tp-sma10">—</div>
+      </div>
+      <div class="indicator-box">
+        <div class="ind-label">SMA 30</div>
+        <div class="ind-value" id="tp-sma30">—</div>
+      </div>
+      <div class="indicator-box">
+        <div class="ind-label">Signal</div>
+        <div class="ind-value" id="tp-signal">—</div>
+        <div class="ind-hint" id="tp-reason">—</div>
+      </div>
+    </div>
+
+    <canvas id="price-chart" height="100"></canvas>
+
+    <div class="trade-actions">
+      <div class="amount-row">
+        <label>Amount to invest ($)</label>
+        <input type="number" id="trade-amount" value="500" min="1" step="100"/>
+      </div>
+      <div class="btn-row">
+        <button class="buy-btn" onclick="executeTrade('BUY')">🟢 BUY</button>
+        <button class="sell-btn" onclick="executeTrade('SELL')">🔴 SELL</button>
+      </div>
+    </div>
+    <div class="trade-msg" id="trade-msg"></div>
+  </div>
+</section>
+
+<!-- LEARN SECTION -->
+<section class="section" id="learn">
+  <h2 class="section-title">🎓 Learn the Basics</h2>
+  <div class="learn-grid">
+
+    <div class="learn-card">
+      <div class="learn-icon">📉</div>
+      <h3>What is a Stock?</h3>
+      <p>A stock is a small piece of ownership in a company. When the company does well, your stock goes up in value. When it struggles, it goes down. You make money by buying low and selling high.</p>
+    </div>
+
+    <div class="learn-card">
+      <div class="learn-icon">⏰</div>
+      <h3>When to BUY</h3>
+      <p>Buy when a stock looks <strong>undervalued or gaining momentum</strong>. Signs include: RSI below 30 (oversold), price bouncing off a support level, or the short moving average crossing above the long one (golden cross).</p>
+    </div>
+
+    <div class="learn-card">
+      <div class="learn-icon">💰</div>
+      <h3>When to SELL</h3>
+      <p>Sell when a stock looks <strong>overvalued or losing momentum</strong>. Signs include: RSI above 70 (overbought), price hitting resistance, or the short moving average crossing below the long one (death cross).</p>
+    </div>
+
+    <div class="learn-card">
+      <div class="learn-icon">📊</div>
+      <h3>RSI — Relative Strength Index</h3>
+      <p>RSI measures how fast a price is moving. It goes from 0–100.<br/><br/>
+      <strong>Below 30</strong> = oversold → possible BUY opportunity<br/>
+      <strong>Above 70</strong> = overbought → possible SELL opportunity<br/>
+      <strong>Around 50</strong> = neutral, no strong signal</p>
+    </div>
+
+    <div class="learn-card">
+      <div class="learn-icon">📈</div>
+      <h3>SMA — Moving Average</h3>
+      <p>SMA smooths out price noise by averaging the last N days.<br/><br/>
+      <strong>Golden Cross</strong>: Short SMA crosses above Long SMA → bullish BUY signal<br/>
+      <strong>Death Cross</strong>: Short SMA crosses below Long SMA → bearish SELL signal</p>
+    </div>
+
+    <div class="learn-card">
+      <div class="learn-icon">🥇</div>
+      <h3>Gold as a Safe Haven</h3>
+      <p>Gold tends to rise when the stock market falls. Investors buy gold during uncertainty. It's slower moving than stocks but very reliable as a store of value over time.</p>
+    </div>
+
+    <div class="learn-card">
+      <div class="learn-icon">₿</div>
+      <h3>Crypto — High Risk, High Reward</h3>
+      <p>Crypto is extremely volatile — prices can swing 10–20% in a day. This means bigger potential gains but also bigger losses. Never invest more than you can afford to lose.</p>
+    </div>
+
+    <div class="learn-card">
+      <div class="learn-icon">🛡️</div>
+      <h3>Risk Management</h3>
+      <p>Never put all your money in one stock. Spread it across different assets (stocks, gold, crypto). A common rule: never risk more than 5–10% of your total cash on a single trade.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO SECTION -->
+<section class="section" id="portfolio">
+  <h2 class="section-title">💼 Your Portfolio</h2>
+  <div class="portfolio-table-wrap">
+    <table class="portfolio-table" id="portfolio-table">
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th>Units</th>
+          <th>Avg Cost</th>
+          <th>Current Price</th>
+          <th>Market Value</th>
+          <th>P&amp;L</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="portfolio-body">
+        <tr><td colspan="7" class="empty-msg">No positions yet. Start trading above!</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="trade-log-wrap">
+    <h3>📋 Trade Log</h3>
+    <table class="portfolio-table" id="log-table">
+      <thead>
+        <tr><th>Time</th><th>Action</th><th>Ticker</th><th>Units</th><th>Price</th><th>Total</th></tr>
+      </thead>
+      <tbody id="log-body">
+        <tr><td colspan="6" class="empty-msg">No trades yet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <button class="reset-btn" onclick="resetPortfolio()">🔄 Reset Portfolio</button>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>StockSchool — Paper trading for learning purposes only. No real money involved.</p>
+  <p>Prices sourced from public APIs. Not financial advice.</p>
+</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>
